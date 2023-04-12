@@ -1,8 +1,8 @@
-import axios from 'axios';
+import axios from "axios";
 
 const API_BASE_URL = "http://localhost:8080";
 
-//defines a function called frameToken that takes in a single argument token and returns a string in the format "Bearer [token]".
+//Defines a function called frameToken and takes in a simple arg token as a return
 const frameToken = (token) => `Bearer ${token}`;
 
 const frameResponse = (
@@ -20,20 +20,19 @@ export const registerApi = async (username, password, emailId, firstName, lastNa
     let response = frameResponse();
 
     try {
-      //sign up API from backend
+
         const url = `${API_BASE_URL}/user/signup`;
-        //axios makes a post request to the sign up API with request body 
-        const apiResponse = await axios.post(url, { username, password, emailId, firstName, lastName, phone });
+        const apiResponse = await axios.post(url, { username, password, emailId, firstName, lastName, phone, });
         if (apiResponse.status === 200) {
             response = frameResponse(1);
         }
-
     }
     catch (err) {
         if (err.response) {
             response = frameResponse(0, err.response.data.message);
         }
         console.log(err);
+
     }
     finally {
         return response;
@@ -41,15 +40,44 @@ export const registerApi = async (username, password, emailId, firstName, lastNa
 }
 
 export const verifyEmailApi = async (token) => {
-  let response = frameResponse();
 
-  try {
-    const url = `${API_BASE_URL}/user/verify/email`;
-    const apiResponse = await axios.get(url, {
-      headers: { Authorization: frameToken(token) },
-    });
+    let response = frameResponse();
+
+    try {
+
+        //verify email API from backend
+        const url = `${API_BASE_URL}/user/verify/email`;
+        const apiResponse = await axios.get(url, { headers: { Authorization: frameToken(token) } });
+        if (apiResponse.status === 200) {
+            response = frameResponse(1, apiResponse.data);
+        }
+    }
+    catch (err) {
+
+        if (err.response) {
+            response = frameResponse(0, err.response.data.message);
+        }
+
+        console.log(err);
+    }
+    finally {
+        return response;
+    }
+
+};
+
+export const loginApi = async (username, password) => {
+    let response = frameResponse();
+
+    try {
+    const url = `${API_BASE_URL}/user/login`;
+    const apiResponse = await axios.post(url, { username, password });
     if (apiResponse.status === 200) {
-      response = frameResponse(1, apiResponse.data);
+      const payLoad = {
+        userData: apiResponse.data,
+        token: apiResponse.headers.authorization,
+      };
+      response = frameResponse(1, payLoad);
     }
 } catch (err) {
     if (err.response) {
@@ -59,5 +87,4 @@ export const verifyEmailApi = async (token) => {
 } finally {
     return response;
 }
-  
-};
+  };
