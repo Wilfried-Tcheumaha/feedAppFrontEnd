@@ -235,3 +235,28 @@ export const addFeedApi = async (token, content, picture) => {
     return response;
   }
 };
+
+export const addFeedMetaDataApi = async (token, feedId, isLike, comment) => {
+  let response = frameResponse();
+  try {
+    const url = `${API_BASE_URL}/feeds/meta/${feedId}`;
+    const apiResponse = await axios.post(
+      url,
+      {
+        isLike,
+        comment,
+      },
+      { headers: { Authorization: frameToken(token) } }
+    );
+    if (apiResponse.status === 200) {
+      response = frameResponse(1);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
