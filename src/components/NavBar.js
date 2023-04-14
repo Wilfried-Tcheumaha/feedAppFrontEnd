@@ -12,7 +12,8 @@ const NavBar = ({ pageTitle = "Feed App" }) => {
     const logout = () => {
         appContext.logout();
     };
-    return <>
+    return (
+    <>
         <nav className="w-full">
             <div className="justify-between px-4 mx-auto lg:max-w-7xl md:items-center md:flex md:px-8">
                 <div>
@@ -103,6 +104,8 @@ const NavBar = ({ pageTitle = "Feed App" }) => {
                     </div>
                 </div>
             </div>
-        </nav></>;
+        </nav>
+        </>
+    );
 };
 export default NavBar;
