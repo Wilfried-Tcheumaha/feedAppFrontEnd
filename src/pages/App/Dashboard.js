@@ -7,6 +7,8 @@ import { getOthersFeedsApi } from "../../util/ApiUtil";
 
 import MyProfile from "../../components/MyProfile";
 
+import AddFeed from "../../components/AddFeed";
+
 const Dashboard = () => {
   const appContext = useContext(AppContext);
   const token = appContext.getSession();
@@ -64,6 +66,7 @@ const Dashboard = () => {
     <MyProfile />
     <article>
       {/* {#AddFeed Component} */}
+      <AddFeed />
       {/* {#FeedCard Component} */}
     </article>
 </main>
